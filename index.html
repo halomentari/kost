@@ -294,7 +294,7 @@ function bukaDaftar(buka){
 }
 function gambarKamar(){
   var el=$('kamar'), o=el.value&&el.options[el.selectedIndex];
-  $('pilihKamar').textContent=o?'Kamar '+o.value.slice(-2)+' · '+o.dataset.info:'Pilih kamar';
+  $('pilihKamar').textContent=o?'Kamar '+o.value+' · '+o.dataset.info:'Pilih kamar';
   $('pilihKamar').disabled=el.disabled;
   if(el.disabled)bukaDaftar(false);
   $('daftarKamar').textContent='';
@@ -302,7 +302,7 @@ function gambarKamar(){
     if(!o.value)return;
     var b=document.createElement('button');
     b.type='button'; b.setAttribute('role','option'); b.setAttribute('aria-selected',o.value===el.value); b.disabled=o.disabled;
-    b.innerHTML='<span><b>Kamar '+o.value.slice(-2)+'</b><small>'+o.dataset.info+'</small></span><em>'+(o.disabled?'Terisi':'Kosong')+'</em>';
+    b.innerHTML='<span><b>Kamar '+o.value+'</b><small>'+o.dataset.info+'</small></span><em>'+(o.disabled?'Terisi':'Kosong')+'</em>';
     b.addEventListener('click',function(){el.value=o.value; bukaDaftar(false); gambarKamar(); hitung()});
     $('daftarKamar').appendChild(b);
   });
