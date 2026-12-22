@@ -253,6 +253,8 @@ var PENERIMA='https://script.google.com/macros/s/AKfycbzums4HAaN3-6HZ6MBVbdnxtyC
 if(UJI){$('strip').textContent='UJI COBA — pakai data palsu'; $('strip').hidden=false}
 
 $('judul').textContent=K.nama;
+/* Alamat yang terlihat tetap pendek: .../m1/ atau .../m2/ */
+history.replaceState(null,'',(kode==='mt1'?'m1/':'m2/')+(UJI?'?uji=1':''));
 $('kamar').add(new Option('Pilih kamar…',''));
 for(var i=1;i<=K.jumlah;i++){
   if(K.lewati.indexOf(i)>-1)continue;
