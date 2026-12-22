@@ -119,7 +119,7 @@ summary{cursor:pointer;font-weight:700;padding:11px;border:1px solid var(--garis
 <section class="card biaya" id="biaya" hidden></section>
 
 <section class="card" id="peraturan" hidden>
-  <h2>Peraturan Kost (18 November 2026)</h2>
+  <h2>Peraturan kost (18 November 2026)</h2>
   <p class="hint">Baca sampai selesai sebelum menyetujui.</p>
   <details><summary>Buka peraturan lengkap</summary>
 <div class="aturan">
@@ -130,7 +130,7 @@ summary{cursor:pointer;font-weight:700;padding:11px;border:1px solid var(--garis
 <p class="butir">a. Setiap kamar pada dasarnya disediakan untuk satu orang penghuni.</p>
 <p class="butir">b. Kamar yang dihuni dua orang dikenakan biaya tambahan <b>Rp100.000 per bulan</b>. Satu kamar dihuni maksimal <b>2 orang</b>. Anak di bawah 6 tahun tidak dihitung dan tidak dikenakan biaya.</p>
 <p class="butir">c. <b>Setiap orang yang tinggal atau menginap</b> — penghuni, penghuni tambahan, maupun tamu menginap — wajib menunjukkan <b>KTP</b> untuk dicatat pengelola. KTP <b>difoto, tidak ditahan</b>, dan datanya hanya dipakai untuk pendataan penghuni dan laporan RT.</p>
-<p class="butir">d. Setiap <b>penghuni bulanan</b> wajib mengisi <b>form pendataan penghuni</b> yang linknya diberikan oleh pemilik kost. Penyewa harian/mingguan cukup menunjukkan KTP.</p>
+<p class="butir">d. Setiap <b>penghuni bulanan</b> wajib mengisi <b>form pendataan penghuni</b> yang link-nya diberikan oleh pemilik kost. Penyewa harian/mingguan cukup menunjukkan KTP.</p>
 <p class="butir">e. Pemilik tidak mengatur hubungan pribadi antarpenghuni. Yang diatur adalah jumlah orang, identitas, dan perilaku yang memengaruhi penghuni lain.</p>
 <p class="butir">f. Untuk sewa harian/mingguan, kamar yang dihuni dua orang <b>tidak</b> dikenakan biaya tambahan.</p>
 <h3>2. Harga Sewa</h3>
@@ -169,11 +169,11 @@ summary{cursor:pointer;font-weight:700;padding:11px;border:1px solid var(--garis
 <p>Penghuni bulanan yang <b>sudah menyewa minimal 1 bulan penuh</b>, akan keluar, dan membutuhkan tambahan waktu kurang dari 1 bulan, wajib memberi tahu paling lambat 7 hari sebelum akhir bulan dan membayar paling lambat tanggal 5:</p>
 <p class="anak">- 1–10 hari: seperempat bulan (AC Rp275.000 / non-AC Rp215.000)</p>
 <p class="anak">- 11–20 hari: setengah bulan (AC Rp550.000 / non-AC Rp425.000)</p>
-<p class="anak">- lebih dari 20 hari: 1 bulan penuh</p>
+<p class="anak">- Lebih dari 20 hari: 1 bulan penuh</p>
 <h3>3.5 Cara pembayaran</h3>
 <p class="butir">a. <b>Cara utama — transfer bank</b> ke rekening resmi:</p>
 <p class="lanjut"><b>BCA 3141354866 a.n. RYAN SATRIA MANAFE</b></p>
-<p class="butir">b. Tulis berita transfer: <b>kode kamar + bulan</b>, contoh `MT2-07 Des`.</p>
+<p class="butir">b. Tulis berita transfer: <b>kode kamar + bulan</b>, contoh “MT2-07 Des”.</p>
 <p class="butir">c. Kirim <b>bukti pembayaran</b> ke WhatsApp pengelola pada hari yang sama.</p>
 <p class="butir">d. Cara lain yang juga diterima: <b>QRIS</b> yang tertempel di kamar masing-masing, atau <b>tunai</b> langsung kepada pengelola. Ketentuan bukti pembayaran (huruf c) tetap berlaku; untuk tunai, penghuni wajib meminta kwitansi.</p>
 <p class="butir">e. Pembayaran dianggap sah setelah dana diterima dan <b>kwitansi</b> dikirim oleh pengelola.</p>
@@ -279,7 +279,7 @@ for(var i=1;i<=K.jumlah;i++){
   if(K.lewati.indexOf(i)>-1)continue;
   var ac=K.ac.indexOf(i)>-1, n=K.prefix+' '+String(i).padStart(2,'0');
   var opsi=new Option(n,n);
-  opsi.dataset.info=(ac?'AC':'Non-AC')+' · '+rp(ac?K.harga.ac:K.harga.non)+' / bulan';
+  opsi.dataset.info=(ac?'AC':'Non-AC')+' · '+rp(ac?K.harga.ac:K.harga.non)+'/bulan';
   $('kamar').add(opsi);
 }
 $('pernyataan').innerHTML=K.aturan
