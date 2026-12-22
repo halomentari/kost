@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Formulir Penghuni Baru — Kost Mentari</title>
+<style>
+:root{--kuning:#ffd200;--hitam:#222;--abu:#6b6b6b;--garis:#d9d9d9;--merah:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f1;color:var(--hitam);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.strip{background:var(--hitam);color:var(--kuning);text-align:center;font-size:13px;padding:6px 10px}
+main{max-width:520px;margin:0 auto;padding:12px 14px 40px}
+header{text-align:center}
+header img{width:190px;max-width:60%;height:auto}
+h1{font-size:20px;margin:0 0 2px}
+.sub{color:var(--abu);margin:0 0 12px;font-size:14px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h2{font-size:15px;margin:0 0 10px;border-left:4px solid var(--kuning);padding-left:8px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input:not([type=radio]):not([type=checkbox]):not([type=file]),select{width:100%;font-size:16px;padding:11px;border:1px solid var(--garis);border-radius:10px;background:#fff;color:var(--hitam)}
+.hint{font-size:13px;color:var(--abu);margin-top:4px}
+.pilih{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pilih label{margin:0;border:1px solid var(--garis);border-radius:10px;padding:11px;font-weight:500;cursor:pointer}
+.pilih label:has(input:checked){border-color:var(--hitam);background:#fff6c2}
+.unggah{display:block;border:2px dashed var(--garis);border-radius:12px;padding:18px;text-align:center;cursor:pointer;font-weight:500}
+.unggah input{position:absolute;opacity:0;width:1px;height:1px}
+#pratinjau{max-width:100%;border-radius:10px;margin-top:10px}
+.biaya div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.biaya .total{border-top:1px solid var(--garis);margin-top:6px;padding-top:8px;font-weight:700;font-size:18px}
+.setuju{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.setuju input{width:22px;height:22px;flex:none}
+button{width:100%;font-size:17px;font-weight:700;padding:15px;border:0;border-radius:12px;background:var(--kuning);color:var(--hitam);cursor:pointer}
+.salah{color:var(--merah);font-size:14px;margin:0 0 10px}
+summary{cursor:pointer;font-weight:700;padding:11px;border:1px solid var(--garis);border-radius:10px;text-align:center}
+.aturan{font-size:14px}.aturan h3{font-size:14px;margin:16px 0 6px}.aturan p{margin:6px 0}
+.aturan .butir{padding-left:18px;text-indent:-18px}.aturan .anak,.aturan .lanjut{padding-left:34px}
+.aturan .contoh{background:#f6f5f1;border-radius:8px;padding:8px;font-size:13px}
+.aturan table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+.aturan th,.aturan td{border:1px solid var(--garis);padding:5px;text-align:left;vertical-align:top}
+.unggah{position:relative}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="strip" id="strip">CONTOH TAMPILAN — data tidak dikirim ke mana pun</div>
+<main>
+<header>
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlgAAAGQCAYAAAByNR6YAAAABHNCSVQICAgIfAhkiAAAIABJREFUeJzt3Xm8bXP9x/HX5l6zax4zf8x0jJkzS7ol4RpDhkhFhiQ0p2TIUCJEJBl+lGRIUsaQIQ4Z+xBC5imu4bJ/f3z3reu655y9vuu79nftvd/Px+P74HHPXt/1Oevs4bPX+q7PB0RERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERKQyjdwBiIiIADQHmQ+YHzBgYWBeYE5gNmAMMAMwDTBVa0wAmsDrwGvAi8ALwDPAE8DDwKPAk40BXuvk7yKiBEtERDqqOchCwIeANYDlgVWAuSre7ZvAA8AdwN+AW4FbGwNMqHi/0qeUYImISKWag6wFbApsBKxJOPtUF48B1wO/B65sDPBs5nikRyjBEhGRpFpnqMYBWxPOUnWTp4FLgfMbA1yVOxjpXkqwRESktOYgSwC7A7sQ1k71it8DP28McEHuQKS7KMESEZEozUFmAb4IfA5YIHM4nXAxcHxjgGtzByL1pwRLREQKaQ6yCXAosH7mUHJ5GTgOOK4xwCu5g5F6UoIlIiJtaQ7yJeDrwBy5Y6mR3wKHNAa4L3cgUi9KsEREZEjNQUYB3wEOyR1Lzd0K7NcY4C+5A5F6UIIlIiLv0xykARwNHJg7li5zN7B3Y4AbcwcieSnBEhGR92gOchhweO44utytwE6NAR7IHYjkoQRLREQAaA6yNXAWoSWNpHEhsEtjgNdzByKdpQRLRKTPNQdZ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/S13H0soKXFzqnlH8A13b7h7RzL2VjG4ZUhUIX8Eu7r7qh3Yj8SJadJct8vp0qbWl8hbcsdRQ3W8PFh2H5smjSJemcuVh5rZTMkiSaRrEiwAd18LeLvEFGu36m4k4+73uvuahKKaP085d8s/gM+2EqvvVjD/sNz9fndfhlC89KrE078NHNr63c5MPLck5O6vU/wLji4Pdrf1cwdQJ2a2JDBvxKbj3f3O1PFMzt0fAaLO/hdseVaJ1pnTw0tMUbs+hbEJVkyxvKgmv1OwfMntv5Fq0fuk3P2f7r6buzeAjQiX1/4ZOd01wAHAXO6+RB0us7j7ze7+kdbvtzOhKOFrEVM9B5wBrO/u07h7qkrhRc0Ssc3MyaNII/Z1PG3Bxxc6i+Xu1xScf4aCj4f231fGRMxdhZFqD3bqbzkid38D2D1y85jikVVJFcuILcGGUMUX76HEflZ8a5ifxXzeR51Ncvevx2zXskmrC8xwYt5jouXsqN03zGxpYGlgIUJNrRkJRVDfBF4GngIcGHT3qIWKuZjZaEK/xcUJLYBmJ7yhNQi/34vAE8ADwG2tmxZERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERBL6f54xB6Jqz36xAAAAAElFTkSuQmCC" alt="Kost Mentari">
+  <h1 id="judul"></h1>
+  <p class="sub">Formulir penghuni bulanan · tanpa perlu akun Google</p>
+</header>
+
+<form id="f" novalidate>
+<section class="card">
+  <h2>Data diri</h2>
+  <label for="nama">Nama lengkap (sesuai KTP)</label>
+  <input id="nama" autocomplete="name" maxlength="80" required>
+  <label for="wa">Nomor WhatsApp</label>
+  <input id="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="17" placeholder="08xxxxxxxxxx" required>
+  <label for="kerja">Pekerjaan</label>
+  <input id="kerja" maxlength="60" required>
+</section>
+
+<section class="card">
+  <h2>Kamar</h2>
+  <label for="kamar">Nomor kamar</label>
+  <select id="kamar" required></select>
+  <label for="masuk">Tanggal masuk</label>
+  <input id="masuk" type="date" required>
+  <label>Kamar dihuni</label>
+  <div class="pilih">
+    <label><input type="radio" name="huni" value="Sendiri" checked> Sendiri</label>
+    <label><input type="radio" name="huni" value="Berdua"> Berdua</label>
+  </div>
+  <div id="kedua" hidden>
+    <label for="nama2">Nama orang kedua</label>
+    <input id="nama2" maxlength="80">
+  </div>
+  <label class="setuju"><input type="checkbox" id="keluarga"><span>Saya berkeluarga (opsional)</span></label>
+  <div id="blokAnak" hidden>
+  <label for="anak">Anak di bawah 6 tahun yang ikut tinggal</label>
+  <select id="anak"><option value="0">Tidak ada</option><option value="1">1 anak</option><option value="2">2 anak</option><option value="3">3 anak</option></select>
+  <div class="hint" id="anakHint">Tidak dikenakan biaya. Anak usia 6 tahun ke atas dihitung sebagai satu orang (pilih "Berdua"). Satu kamar maksimal 2 orang.</div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Foto KTP</h2>
+  <p class="hint" id="ktpTeks">Foto langsung atau pilih dari galeri. Ukuran file bebas.</p>
+  <div class="pilih">
+    <label class="unggah">📷 Buka kamera<input class="ktp" type="file" accept="image/*" capture="environment"></label>
+    <label class="unggah">🖼️ Dari galeri<input class="ktp" type="file" accept="image/*"></label>
+  </div>
+  <div class="hint" id="ktpHint"></div>
+  <img id="pratinjau" alt="Pratinjau KTP" hidden>
+  <div class="hint">Hanya dipakai untuk pendataan penghuni dan laporan RT.</div>
+</section>
+
+<section class="card biaya" id="biaya" hidden></section>
+
+<section class="card" id="peraturan" hidden>
+  <h2>Peraturan Kost (18 November 2026)</h2>
+  <p class="hint">Baca sampai selesai sebelum menyetujui.</p>
+  <details><summary>Buka peraturan lengkap</summary>
+<div class="aturan">
+<h3>PERATURAN DAN KETENTUAN KOST MENTARI II</h3>
+<p>Kupang, 18 November 2026</p>
+<p>Selamat datang di <b>Kost Mentari II</b>. Dengan menempati kamar, penghuni dianggap telah membaca dan menyetujui seluruh peraturan dan ketentuan di bawah ini. Peraturan ini berlaku untuk semua jenis sewa (bulanan, mingguan, dan harian), kecuali disebutkan lain.</p>
+<h3>1. Ketentuan Umum Penghuni</h3>
+<p class="butir">a. Setiap kamar pada dasarnya disediakan untuk satu orang penghuni.</p>
+<p class="butir">b. Kamar yang dihuni dua orang dikenakan biaya tambahan <b>Rp100.000 per bulan</b>. Satu kamar dihuni maksimal <b>2 orang</b>. Anak di bawah 6 tahun tidak dihitung dan tidak dikenakan biaya.</p>
+<p class="butir">c. <b>Setiap orang yang tinggal atau menginap</b> — penghuni, penghuni tambahan, maupun tamu menginap — wajib menunjukkan <b>KTP</b> untuk dicatat pengelola. KTP <b>difoto, tidak ditahan</b>, dan datanya hanya dipakai untuk pendataan penghuni dan laporan RT.</p>
+<p class="butir">d. Setiap <b>penghuni bulanan</b> wajib mengisi <b>form pendataan penghuni</b> yang linknya diberikan oleh pemilik kost. Penyewa harian/mingguan cukup menunjukkan KTP.</p>
+<p class="butir">e. Pemilik tidak mengatur hubungan pribadi antarpenghuni. Yang diatur adalah jumlah orang, identitas, dan perilaku yang memengaruhi penghuni lain.</p>
+<p class="butir">f. Untuk sewa harian/mingguan, kamar yang dihuni dua orang <b>tidak</b> dikenakan biaya tambahan.</p>
+<h3>2. Harga Sewa</h3>
+<h3>2.1 Sewa bulanan</h3>
+<table><tr><th>Tipe kamar</th><th>Per bulan</th><th>Deposit</th></tr><tr><td>AC</td><td>Rp1.100.000</td><td>Rp350.000</td></tr><tr><td>Non-AC</td><td>Rp850.000</td><td>Rp350.000</td></tr></table>
+<h3>2.2 Sewa harian &amp; mingguan (sewa pendek)</h3>
+<p class="butir">a. Sewa pendek tersedia di kamar yang ditetapkan pemilik untuk sewa pendek, dan di kamar lain bila sedang tersedia.</p>
+<p class="butir">b. Sewa dihitung <b>per malam</b>. <b>Check-in mulai pukul 14.00, check-out paling lambat pukul 12.00.</b></p>
+<table><tr><th>Lama menginap</th><th>AC</th><th>Non-AC</th></tr><tr><td>1 malam</td><td>Rp175.000</td><td>Rp125.000</td></tr><tr><td>2–3 malam</td><td>Rp150.000 per malam</td><td>Rp100.000 per malam</td></tr><tr><td>4–7 malam</td><td><b>Rp550.000</b></td><td><b>Rp400.000</b></td></tr><tr><td>Lebih dari 7 malam</td><td>Rp550.000 + Rp50.000 per malam tambahan</td><td>Rp400.000 + Rp40.000 per malam tambahan</td></tr><tr><td><b>Paling banyak</b></td><td><b>Rp1.100.000</b></td><td><b>Rp850.000</b></td></tr></table>
+<p class="butir">c. Total sewa tidak pernah melebihi harga satu bulan. Bila diperpanjang, total dihitung ulang dari malam pertama, dan penyewa cukup membayar selisihnya sebelum malam tambahan dimulai.</p>
+<p class="butir">d. Sewa pendek lebih dari 30 malam beralih menjadi sewa bulanan.</p>
+<p class="butir">e. Sewa pendek <b>tanpa deposit</b>. Check-out dilakukan dengan menyerahkan kunci langsung kepada pengelola dan kamar diperiksa bersama. Biaya check-out terlambat (huruf h), serta kerusakan, kehilangan kunci, atau pembersihan khusus (huruf m) ditagih dan dibayar <b>saat itu juga</b>.</p>
+<p class="butir">f. Seluruh sewa dibayar penuh <b>sebelum kunci diserahkan</b>, dengan cara pembayaran sesuai Pasal 3.5.</p>
+<p class="butir">g. Ketentuan pemberitahuan keluar 7 hari (Pasal 8.a) tidak berlaku untuk sewa pendek; tanggal check-out mengikuti kwitansi. Check-out lebih awal dari tanggal di kwitansi tidak mendapat pengembalian sewa.</p>
+<p class="butir">h. <b>Check-out terlambat:</b> sampai pukul 18.00 dikenakan Rp75.000 (AC) / Rp50.000 (non-AC); lewat pukul 18.00 dihitung satu malam.</p>
+<p class="butir">i. <b>Check-in lebih awal</b> tidak dikenakan biaya bila kamar sudah siap, namun tidak dijamin.</p>
+<p class="butir">j. Tiba sebelum pukul 06.00 dihitung sebagai malam sebelumnya.</p>
+<p class="butir">k. <b>Listrik:</b> saat check-in, saldo token di meteran kamar <b>minimal 13 kWh</b> (setara token ±Rp20.000) dan sudah termasuk dalam harga sewa. Bila saldo habis selama masa sewa, pengisian token menjadi tanggung jawab penyewa (nomor meteran tertera di kamar). Sisa saldo saat check-out tidak dapat diuangkan.</p>
+<p class="butir">l. Tanggal dan jam check-out dicantumkan di kwitansi.</p>
+<p class="butir">m. Kondisi kamar difoto pengelola sebelum check-in. Bila saat check-out ditemukan kerusakan, kehilangan (termasuk kunci), atau kamar memerlukan <b>pembersihan khusus</b> (mis. bau rokok, noda, atau sampah berlebihan), penyewa membayar biaya sesuai <b>nilai kerusakan atau biaya pemulihan yang sebenarnya</b>, saat itu juga.</p>
+<h3>2.3 Pindah dari sewa pendek ke sewa bulanan</h3>
+<p>Penyewa harian/mingguan yang memutuskan lanjut menjadi penghuni bulanan <b>sebelum masa sewanya berakhir</b> dihitung ulang seolah masuk sebagai penghuni bulanan sejak hari pertama (lihat Pasal 3.1). Sewa yang sudah dibayar menjadi potongan, ditambah deposit bulanan Rp350.000.</p>
+<p class="contoh"><i>Contoh (AC): masuk 22 November dengan sewa mingguan Rp550.000, lalu lanjut bulanan. Sesuai Pasal 3.1, wajib bayar sewa Desember Rp1.100.000 + deposit Rp350.000 = Rp1.450.000. Dikurangi sewa mingguan yang sudah dibayar (Rp550.000) → sisa Rp900.000.</i></p>
+<h3>3. Pembayaran Sewa Bulanan</h3>
+<h3>3.1 Pembayaran saat pertama masuk</h3>
+<table><tr><th>Tanggal masuk</th><th>Dibayar saat masuk</th><th>Pembayaran berikutnya</th></tr><tr><td><b>1–10</b></td><td>Sewa bulan berjalan penuh + deposit</td><td>Tanggal 1–5 bulan berikutnya</td></tr><tr><td><b>11–20</b></td><td><b>Setengah bulan</b> (AC Rp550.000 / non-AC Rp425.000) + deposit</td><td>Tanggal 1–5 bulan berikutnya</td></tr><tr><td><b>21–akhir bulan</b></td><td><b>Sewa bulan berikutnya</b> + deposit. Sisa hari di bulan masuk <b>tidak dikenakan biaya</b></td><td>Tanggal 1–5 dua bulan berikutnya</td></tr></table>
+<p>Seluruh pembayaran saat masuk dibayar penuh sebelum kunci diserahkan.</p>
+<p class="contoh"><i>Contoh (AC): masuk 8 Des → bayar Desember Rp1.100.000 + deposit, berikutnya 1–5 Jan. Masuk 15 Des → bayar Rp550.000 + deposit, berikutnya 1–5 Jan. Masuk 22 Des → bayar Januari Rp1.100.000 + deposit, sisa Desember gratis, berikutnya 1–5 Feb.</i></p>
+<h3>3.2 Ketentuan khusus masuk tanggal 11–20</h3>
+<p class="butir">a. Harga setengah bulan adalah harga khusus penghuni bulanan.</p>
+<p class="butir">b. Bila penghuni tidak melanjutkan sewa ke bulan berikutnya, <b>deposit tidak dikembalikan</b> dan dianggap sebagai pelunasan tarif sewa pendek.</p>
+<p class="butir">c. Penghuni yang tidak melanjutkan wajib meninggalkan kamar paling lambat <b>hari terakhir bulan berjalan</b>. Penghuni yang masih menempati kamar per tanggal 1 dianggap melanjutkan sewa dan wajib membayar 1 bulan penuh.</p>
+<h3>3.3 Pembayaran rutin</h3>
+<p>Sewa bulanan dibayar setiap <b>tanggal 1 sampai 5</b> untuk bulan berjalan. Pembayaran di muka untuk beberapa bulan sekaligus diperbolehkan.</p>
+<h3>3.4 Perpanjangan kurang dari 1 bulan</h3>
+<p>Penghuni bulanan yang <b>sudah menyewa minimal 1 bulan penuh</b>, akan keluar, dan membutuhkan tambahan waktu kurang dari 1 bulan, wajib memberi tahu paling lambat 7 hari sebelum akhir bulan dan membayar paling lambat tanggal 5:</p>
+<p class="anak">- 1–10 hari: seperempat bulan (AC Rp275.000 / non-AC Rp215.000)</p>
+<p class="anak">- 11–20 hari: setengah bulan (AC Rp550.000 / non-AC Rp425.000)</p>
+<p class="anak">- lebih dari 20 hari: 1 bulan penuh</p>
+<h3>3.5 Cara pembayaran</h3>
+<p class="butir">a. <b>Cara utama — transfer bank</b> ke rekening resmi:</p>
+<p class="lanjut"><b>BCA 3141354866 a.n. RYAN SATRIA MANAFE</b></p>
+<p class="butir">b. Tulis berita transfer: <b>kode kamar + bulan</b>, contoh `MT2-07 Des`.</p>
+<p class="butir">c. Kirim <b>bukti pembayaran</b> ke WhatsApp pengelola pada hari yang sama.</p>
+<p class="butir">d. Cara lain yang juga diterima: <b>QRIS</b> yang tertempel di kamar masing-masing, atau <b>tunai</b> langsung kepada pengelola. Ketentuan bukti pembayaran (huruf c) tetap berlaku; untuk tunai, penghuni wajib meminta kwitansi.</p>
+<p class="butir">e. Pembayaran dianggap sah setelah dana diterima dan <b>kwitansi</b> dikirim oleh pengelola.</p>
+<p class="butir">f. Pembayaran ke rekening selain yang tercantum di pasal ini <b>tidak diakui</b>.</p>
+<h3>3.6 Keterlambatan pembayaran</h3>
+<p class="butir">a. Penghuni yang belum membayar sampai tanggal 5 akan menerima <b>pengingat melalui WhatsApp</b> mulai tanggal 6.</p>
+<p class="butir">b. Bila sewa belum dibayar sampai <b>tanggal 15</b> dan/atau penghuni tidak menunjukkan itikad baik untuk membayar, pemilik berhak mengakhiri sewa secara sepihak, dan penghuni wajib keluar <b>dalam 3 hari</b> setelah pemberitahuan.</p>
+<p class="butir">c. Dalam hal tersebut deposit dipakai untuk menutup tunggakan. Sisa tunggakan yang melebihi deposit tetap wajib dilunasi.</p>
+<h3>4. Deposit</h3>
+<p class="butir">a. Deposit sewa bulanan <b>Rp350.000</b>, dibayar saat masuk. Sewa pendek tidak memakai deposit (Pasal 2.2.e).</p>
+<p class="butir">b. Deposit dikembalikan paling lambat <b>3 hari kerja</b> setelah penghuni keluar dan kamar diperiksa, melalui transfer ke rekening yang diberikan penghuni saat pamit.</p>
+<p class="butir">c. Deposit <b>dipotong</b> untuk tunggakan, kerusakan atau kehilangan inventaris, biaya pembersihan bila kamar ditinggalkan kotor, dan kunci yang hilang atau tidak dikembalikan. Potongan sebesar <b>biaya penggantian sebenarnya</b> (duplikat kunci; atau ganti silinder kunci bila diperlukan demi keamanan penghuni berikutnya). Kunci yang hilang selama masa sewa dibayar langsung oleh penghuni saat itu.</p>
+<p class="butir">d. Deposit <b>tidak dikembalikan</b> bila:</p>
+<p class="anak">1. penghuni bulanan keluar dengan pemberitahuan kurang dari 7 hari;</p>
+<p class="anak">2. penghuni yang masuk tanggal 11–20 tidak melanjutkan ke bulan berikutnya (Pasal 3.2);</p>
+<p class="anak">3. ditemukan perubahan kamar tanpa izin (Pasal 7);</p>
+<p class="anak">4. penghuni diminta keluar karena pelanggaran berat atau tunggakan (Pasal 3.6 dan 8.f).</p>
+<p class="butir">e. Deposit <b>tidak dapat dipakai</b> untuk membayar sewa bulan terakhir.</p>
+<h3>5. WiFi, Listrik dan Air</h3>
+<p class="butir">a. WiFi dapat digunakan gratis oleh penghuni dengan bijak.</p>
+<p class="butir">b. Setiap kamar menggunakan listrik prabayar (token). Pengisian token menjadi tanggung jawab penghuni, kecuali untuk sewa pendek sesuai Pasal 2.2.k.</p>
+<p class="butir">c. Air PDAM sudah termasuk biaya sewa. Saat darurat dan air PDAM tidak tersedia, pemilik dan penghuni berpatungan membeli air tangki bersama.</p>
+<h3>6. Keamanan, Kebersihan &amp; Pengelolaan Sampah</h3>
+<h3>6.1 Keamanan dan kenyamanan bersama</h3>
+<p class="butir">a. Penghuni bertanggung jawab atas barang miliknya masing-masing.</p>
+<p class="butir">b. Penghuni wajib mengunci pagar setiap kali keluar dan masuk.</p>
+<p class="butir">c. Tamu tidak boleh mengganggu kenyamanan penghuni lain. Penghuni bertanggung jawab atas tamu yang dibawanya.</p>
+<p class="butir">d. Tamu yang menginap wajib dilaporkan kepada pemilik dan menunjukkan KTP (Pasal 1.c). Tamu boleh menginap tanpa biaya sampai <b>7 malam dalam satu bulan</b>. Lebih dari itu dikenakan biaya <b>Rp100.000 untuk bulan tersebut</b> (tetap, tidak bertambah), sama dengan biaya penghuni tambahan.</p>
+<p class="butir">e. Tamu menginap yang berganti-ganti atau terlalu sering sehingga mengganggu keamanan dan kenyamanan penghuni lain akan mendapat <b>peringatan</b> dari pemilik. Bila berulang setelah peringatan, berlaku Pasal 8.f.</p>
+<p class="butir">f. Kamar dan area kost <b>dilarang</b> digunakan untuk kegiatan yang melanggar hukum, termasuk <b>prostitusi</b>, perjudian, dan narkoba. Pelanggaran pasal ini mengakhiri sewa <b>saat itu juga</b>, tanpa peringatan, tanpa pengembalian sewa maupun deposit, dan dapat dilaporkan kepada RT dan pihak berwajib.</p>
+<h3>6.2 Kebersihan kamar</h3>
+<p class="butir">a. Penghuni wajib menjaga kebersihan kamar dan area bersama.</p>
+<p class="butir">b. Dilarang merokok di dalam kamar, terutama kamar AC. Merokok boleh di teras dan ruang terbuka dengan bijak.</p>
+<p class="butir">c. Dilarang memasak sambil menyalakan AC. Bila memasak di kamar, matikan AC dan buka jendela serta pintu.</p>
+<p class="butir">d. Dilarang membuang sisa makanan, minyak goreng bekas, atau benda lain ke wastafel.</p>
+<p class="butir">e. Dilarang membuang tisu, pembalut, atau benda lain ke kloset maupun saluran pembuangan.</p>
+<h3>6.3 Pengelolaan sampah</h3>
+<p class="butir">a. Tempat sampah di area kost hanya untuk sampah kering.</p>
+<p class="butir">b. Sampah basah (limbah dapur, sisa dan bungkus makanan, dan sampah lain yang menimbulkan bau) wajib dibungkus rapat dan dibuang langsung oleh penghuni ke kontainer sampah umum di ujung lapangan.</p>
+<p class="butir">c. Pembalut atau popok wajib dibungkus dan diikat rapat dalam kantong plastik sebelum dibuang.</p>
+<p class="butir">d. Botol plastik dan galon sekali pakai dibuang di tempat terpisah yang disediakan pemilik.</p>
+<h3>7. Perubahan &amp; Kerusakan Fasilitas</h3>
+<p class="butir">a. Dilarang mengebor, memaku, mengecat, atau memodifikasi permanen dinding, plafon, maupun perabot tanpa izin pemilik.</p>
+<p class="butir">b. Menambah aksesori, menggantung barang, atau mengubah apa pun di kamar wajib mendapat persetujuan pemilik terlebih dahulu.</p>
+<p class="butir">c. Bila ditemukan perubahan tanpa izin, deposit tidak dikembalikan dan seluruh biaya perbaikan ditanggung penghuni.</p>
+<h3>8. Berhenti Menyewa</h3>
+<p class="butir">a. Penghuni bulanan wajib memberi tahu pemilik paling lambat <b>7 hari</b> sebelum tanggal keluar.</p>
+<p class="butir">b. Sewa yang sudah dibayar <b>tidak dapat dikembalikan</b>, termasuk bila keluar sebelum masa sewa berakhir. Disarankan keluar di akhir masa sewa.</p>
+<p class="butir">c. Saat keluar, penghuni wajib mengembalikan kunci pagar dan kunci kamar, serta membiarkan kamar diperiksa pemilik.</p>
+<p class="butir">d. Kamar wajib ditinggalkan dalam keadaan bersih dan rapi.</p>
+<p class="butir">e. Barang yang ditinggalkan setelah penghuni keluar dianggap tidak diambil kembali dan boleh dibuang pemilik setelah 7 hari.</p>
+<p class="butir">f. Penghuni yang melakukan pelanggaran berat (merusak fasilitas, mengganggu kenyamanan umum, atau tidak membayar sewa) dapat diminta keluar <b>dalam 3 hari</b> tanpa pengembalian sewa maupun deposit.</p>
+<h3>9. Tambahan Umum</h3>
+<p class="butir">a. Jam tenang: pukul 22.00 – 06.00.</p>
+<p class="butir">b. Dilarang melakukan aktivitas yang mengganggu kenyamanan penghuni lain.</p>
+<p class="butir">c. Hewan peliharaan hanya diizinkan dengan persetujuan pemilik.</p>
+<p class="butir">d. Keluhan, kendala, atau saran dapat disampaikan langsung kepada pemilik, atau melalui WhatsApp/telepon <b>+62 821-4652-3755</b>.</p>
+<h3>10. Perubahan Peraturan dan Masa Peralihan</h3>
+<p class="butir">a. Pemilik dapat memperbarui peraturan ini. Setiap perubahan diberitahukan kepada penghuni paling lambat 7 hari sebelum berlaku.</p>
+<p class="butir">b. Peraturan ini berlaku untuk penghuni baru mulai tanggal ditandatangani, dan untuk penghuni yang sudah menempati kamar mulai <b>pembayaran Desember 2026</b>.</p>
+<p class="butir">c. Salinan peraturan ini diberikan kepada setiap penghuni <b>sebelum pembayaran pertama</b>.</p>
+<p>Seluruh peraturan ini disusun untuk menciptakan lingkungan kost yang tertib, nyaman, dan aman, serta menjunjung sikap saling menghargai. Penghuni yang melanggar dapat dikenakan peringatan atau tindakan administratif sesuai kebijakan pemilik kost.</p>
+</div>
+  </details>
+  <p class="hint"><a id="pdf" target="_blank" rel="noopener">Versi PDF bertanda tangan</a></p>
+</section>
+
+<section class="card">
+  <label class="setuju"><input type="checkbox" id="setuju" required><span id="pernyataan"></span></label>
+</section>
+
+<p class="salah" id="salah" role="alert"></p>
+<button type="submit">Kirim data</button>
+</form>
+
+<section class="card" id="selesai" hidden>
+  <h2>Contoh: seperti ini setelah terkirim</h2>
+  <p>Terima kasih, <b id="namaSelesai"></b>. Data kamu <b>menunggu persetujuan pengelola</b>.</p>
+  <p class="hint">Ini masih contoh. Belum ada data yang dikirim atau disimpan.</p>
+  <button type="button" onclick="location.reload()">Ulangi</button>
+</section>
+</main>
+<script>
+var KOST={
+  mt1:{nama:'Kost Mentari I',prefix:'MT1',jumlah:6,ac:[3,4,6],lewati:[],harga:{ac:850000,non:600000},deposit:0},
+  mt2:{nama:'Kost Mentari II',prefix:'MT2',jumlah:15,ac:[1,3,6,7,10,12,14,15],lewati:[8],harga:{ac:1100000,non:850000},deposit:350000,
+       aturan:'https://drive.google.com/file/d/1EKHhErY9gv365PC8IXhga7zsSbLk1pGk/view'}
+};
+var kode=new URLSearchParams(location.search).get('kost')==='mt1'?'mt1':'mt2', K=KOST[kode];
+var $=function(id){return document.getElementById(id)};
+var rp=function(n){return 'Rp'+n.toLocaleString('id-ID')};
+var BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+var adaKtp=false, fotoData='';
+
+/* Data hanya dikirim bila link berisi ?undangan=KODE. Tanpa itu, halaman hanya contoh. */
+var PENERIMA='https://script.google.com/macros/s/AKfycbwbDXReCYpnNExgwbcIfKSif9_0l2GC8HhZGaD8_PV07R0_Lo72LvW7jhrzoaSbx3Vtiw/exec';  /* SANDBOX */
+var UNDANGAN=new URLSearchParams(location.search).get('undangan')||'';
+var ID_KIRIM;
+try{ID_KIRIM=localStorage.getItem('kirim-'+UNDANGAN)}catch(e){}
+if(!ID_KIRIM){ID_KIRIM='k-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('kirim-'+UNDANGAN,ID_KIRIM)}catch(e){}}
+if(UNDANGAN)$('strip').textContent='UJI COBA — pakai data palsu';
+
+$('judul').textContent=K.nama;
+$('kamar').add(new Option('Pilih kamar…',''));
+for(var i=1;i<=K.jumlah;i++){
+  if(K.lewati.indexOf(i)>-1)continue;
+  var ac=K.ac.indexOf(i)>-1, n=K.prefix+' '+String(i).padStart(2,'0');
+  $('kamar').add(new Option(n+' · '+(ac?'AC':'Non-AC')+' · '+rp(ac?K.harga.ac:K.harga.non),n));
+}
+$('pernyataan').innerHTML=K.aturan
+  ? 'Saya sudah membaca dan menyetujui <a href="'+K.aturan+'" target="_blank" rel="noopener">Peraturan Kost Mentari II</a>, dan data di atas benar.'
+  : 'Data di atas benar dan saya bersedia mengikuti peraturan kost.';
+
+if(K.aturan){$('peraturan').hidden=false;$('pdf').href=K.aturan}
+
+function huni(){return document.querySelector('[name=huni]:checked').value}
+
+/* Rincian bayar pertama, Peraturan v2 pasal 3.1 (hanya MT2; MT1 belum punya aturan tertulis). */
+function hitung(){
+  $('blokAnak').hidden=!$('keluarga').checked;
+  if(!$('keluarga').checked)$('anak').value='0';
+  $('anakHint').hidden=kode==='mt1';
+  $('kedua').hidden=huni()!=='Berdua';
+  var v=$('kamar').value, t=$('masuk').value, el=$('biaya');
+  if(!v){el.hidden=true;return}
+  var ac=K.ac.indexOf(Number(v.slice(-2)))>-1, sewa=ac?K.harga.ac:K.harga.non, baris=[], catatan='';
+  if(kode==='mt1'){
+    baris=[['Sewa per bulan',sewa]]; catatan='Jumlah bayar pertama dikonfirmasi pengelola.';
+  }else{
+    if(!t){el.hidden=true;return}
+    var d=new Date(t+'T00:00'), tgl=d.getDate(), m=d.getMonth(), extra=huni()==='Berdua'?100000:0, label, bayar, lanjut=1;
+    if(tgl<=10){bayar=sewa+extra;label='Sewa '+BULAN[m]}
+    else if(tgl<=20){bayar=sewa/2;label='Sewa setengah bulan '+BULAN[m];
+      if(extra)catatan='Biaya orang kedua dikonfirmasi pengelola. '}
+    else{bayar=sewa+extra;label='Sewa '+BULAN[(m+1)%12];lanjut=2;catatan='Sisa hari di '+BULAN[m]+' gratis. '}
+    baris=[[label+(tgl<=10||tgl>20?(extra?' (berdua)':''):''),bayar],['Deposit',K.deposit]];
+    catatan+='Pembayaran berikutnya tanggal 1–5 '+BULAN[(m+lanjut)%12]+'.';
+  }
+  var total=baris.reduce(function(a,b){return a+b[1]},0);
+  el.innerHTML='<h2>'+(kode==='mt1'?'Harga kamar':'Dibayar saat masuk')+'</h2>'
+    +baris.map(function(b){return '<div><span>'+b[0]+'</span><span>'+rp(b[1])+'</span></div>'}).join('')
+    +(kode==='mt1'?'':'<div class="total"><span>Total</span><span>'+rp(total)+'</span></div>')
+    +'<p class="hint">'+catatan+'</p>';
+  el.hidden=false;
+}
+$('f').addEventListener('input',hitung);
+
+/* Foto dikecilkan di HP sebelum (nanti) dikirim: hemat kuota, tidak gagal karena terlalu besar. */
+var urutan=0;
+function pilihKtp(){
+  var file=this.files[0]; this.value=''; if(!file)return;
+  var ini=++urutan; adaKtp=false; $('pratinjau').hidden=true; $('ktpHint').textContent='Memproses foto…';
+  var img=new Image(), url=URL.createObjectURL(file);
+  function asli(){ /* HP tidak bisa mengecilkan format ini: tetap diterima, dikirim apa adanya */
+    var baca=new FileReader();
+    baca.onload=function(){if(ini===urutan){fotoData=baca.result;adaKtp=true}};
+    baca.readAsDataURL(file);
+    $('ktpHint').textContent='✅ Foto diterima ('+file.name+'). Pratinjau tidak tersedia di HP ini.';
+    URL.revokeObjectURL(url);
+  }
+  img.onload=function(){
+    if(ini!==urutan)return;
+    try{
+      var s=Math.min(1,1600/Math.max(img.width,img.height)), c=document.createElement('canvas');
+      c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
+      var g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
+      var data=c.toDataURL('image/jpeg',0.82);
+      if(data.length<1000)return asli();
+      $('pratinjau').src=data; $('pratinjau').hidden=false; fotoData=data; adaKtp=true;
+      $('ktpHint').textContent='✅ Foto siap. Dikecilkan dari '+Math.round(file.size/1024)+' KB jadi ±'+Math.round(data.length*0.75/1024)+' KB. Pastikan tulisan di KTP terbaca.';
+      URL.revokeObjectURL(url);
+    }catch(e){asli()}
+  };
+  img.onerror=function(){
+    if(ini!==urutan)return;
+    if(/^image\//.test(file.type)||/\.(heic|heif)$/i.test(file.name))return asli();
+    $('ktpHint').textContent='File itu bukan foto. Pilih gambar KTP.'; URL.revokeObjectURL(url);
+  };
+  img.src=url;
+}
+document.querySelectorAll('.ktp').forEach(function(i){i.addEventListener('change',pilihKtp)});
+
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var wa=$('wa').value.replace(/[\s.-]/g,''), pesan='';
+  if(!$('nama').value.trim())pesan='Isi nama lengkap.';
+  else if(!/^(\+?62|0)8\d{7,12}$/.test(wa))pesan='Nomor WhatsApp belum benar. Contoh: 081234567890.';
+  else if(!$('kerja').value.trim())pesan='Isi pekerjaan.';
+  else if(!$('kamar').value)pesan='Pilih nomor kamar.';
+  else if(!$('masuk').value)pesan='Isi tanggal masuk.';
+  else if(huni()==='Berdua'&&!$('nama2').value.trim())pesan='Isi nama orang kedua.';
+  else if(!adaKtp)pesan=huni()==='Berdua'?'Tambahkan foto kedua KTP dalam satu gambar.':'Tambahkan foto KTP.';
+  else if(!$('setuju').checked)pesan='Centang pernyataan persetujuan.';
+  $('salah').textContent=pesan; if(pesan)return;
+  if(!UNDANGAN)return selesai(false);
+  var tombol=document.querySelector('#f button[type=submit]');
+  tombol.disabled=true; tombol.textContent='Mengirim…';
+  function gagal(t){$('salah').textContent=t; tombol.disabled=false; tombol.textContent='Kirim ulang'}
+  var henti=new AbortController(), batas=setTimeout(function(){henti.abort()},90000);
+  fetch(PENERIMA,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:henti.signal,body:JSON.stringify({
+    kost:kode.toUpperCase(), kamar:$('kamar').value, nama:$('nama').value, wa:wa, kerja:$('kerja').value,
+    masuk:$('masuk').value, huni:huni(), nama2:$('nama2').value, keluarga:$('keluarga').checked, anak:$('anak').value,
+    setuju:$('setuju').checked, idKirim:ID_KIRIM, undangan:UNDANGAN, ktp:fotoData})})
+  .then(function(r){return r.json()})
+  .then(function(j){clearTimeout(batas); if(j.ok)selesai(true); else gagal(j.pesan)})
+  .catch(function(){clearTimeout(batas); gagal('Belum terkirim. Cek internet lalu tekan Kirim ulang. Isianmu masih ada.')});
+});
+
+function selesai(terkirim){
+  $('namaSelesai').textContent=$('nama').value.trim();
+  if(terkirim){
+    document.querySelector('#selesai h2').textContent='Data sudah terkirim';
+    document.querySelector('#selesai .hint').textContent='Pengelola akan menghubungi kamu lewat WhatsApp.';
+    document.querySelector('#selesai button').hidden=true;
+  }
+  $('f').hidden=true; $('selesai').hidden=false; scrollTo(0,0);
+}
+
+document.querySelectorAll('[name=huni]').forEach(function(r){r.addEventListener('change',function(){
+  $('ktpTeks').textContent=(huni()==='Berdua'?'Satu foto berisi kedua KTP. ':'')+'Foto langsung atau pilih dari galeri. Ukuran file bebas.';
+})});
+</script>
+</body>
+</html>
