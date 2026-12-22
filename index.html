@@ -66,6 +66,8 @@ summary{cursor:pointer;font-weight:700;padding:11px;border:1px solid var(--garis
   <h2>Kamar</h2>
   <label for="kamar">Nomor kamar</label>
   <select id="kamar" required></select>
+  <p class="hint" id="kamarInfo"></p>
+  <button type="button" id="muatKamar" hidden>Coba muat daftar kamar lagi</button>
   <label for="masuk">Tanggal masuk</label>
   <input id="masuk" type="date" required>
   <label>Kamar dihuni</label>
@@ -267,6 +269,30 @@ $('pernyataan').innerHTML=K.aturan
 
 if(K.aturan){$('peraturan').hidden=false;$('pdf').href=K.aturan}
 
+/* Seperti pilih kursi bioskop: kamar terisi tampil abu-abu dan tidak bisa dipilih. */
+function muatKamar(){
+  var el=$('kamar'), info=$('kamarInfo');
+  el.disabled=true; $('muatKamar').hidden=true; info.textContent='Memuat kamar yang tersedia…';
+  return fetch(PENERIMA+'?kost='+kode.toUpperCase()+(UJI?'&uji=1':''))
+  .then(function(r){return r.json()})
+  .then(function(j){
+    if(!j.ok)throw 0;
+    var ada=0;
+    [].forEach.call(el.options,function(o){
+      if(!o.value)return;
+      var kosong=j.kosong.indexOf(o.value)>-1;
+      if(!o.dataset.teks)o.dataset.teks=o.text;
+      o.disabled=!kosong; o.text=o.dataset.teks+(kosong?'':' — terisi');
+      if(kosong)ada++; else if(o.selected)el.value='';
+    });
+    el.disabled=!ada;
+    info.textContent=ada?'Kamar berwarna abu-abu sudah terisi.':'Semua kamar sedang terisi. Hubungi pengelola.';
+    hitung();
+  })
+  .catch(function(){info.textContent='Daftar kamar belum bisa dimuat. Cek internet.'; $('muatKamar').hidden=false});
+}
+$('muatKamar').addEventListener('click',muatKamar);
+
 function huni(){return document.querySelector('[name=huni]:checked').value}
 
 /* Rincian bayar pertama, Peraturan v2 pasal 3.1 (hanya MT2; MT1 belum punya aturan tertulis). */
@@ -298,6 +324,7 @@ function hitung(){
   el.hidden=false;
 }
 $('f').addEventListener('input',hitung);
+muatKamar();
 
 /* Foto dikecilkan di HP sebelum (nanti) dikirim: hemat kuota, tidak gagal karena terlalu besar. */
 var urutan=0;
@@ -359,7 +386,7 @@ $('f').addEventListener('submit',function(e){
     masuk:$('masuk').value, huni:huni(), nama2:$('nama2').value, keluarga:$('keluarga').checked, anak:$('anak').value,
     setuju:$('setuju').checked, idKirim:idKirim, uji:UJI, ktp:fotoData})})
   .then(function(r){return r.json()})
-  .then(function(j){clearTimeout(batas); if(j.ok){try{localStorage.removeItem(kunci)}catch(x){} selesai()} else gagal(j.pesan)})
+  .then(function(j){clearTimeout(batas); if(j.ok){try{localStorage.removeItem(kunci)}catch(x){} selesai()} else {gagal(j.pesan); if(j.kamarTerisi)muatKamar()}})
   .catch(function(){clearTimeout(batas); gagal('Belum terkirim. Cek internet lalu tekan Kirim ulang. Isianmu masih ada.')});
 });
 
