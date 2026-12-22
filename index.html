@@ -39,6 +39,21 @@ summary{cursor:pointer;font-weight:700;padding:11px;border:1px solid var(--garis
 .aturan table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
 .aturan th,.aturan td{border:1px solid var(--garis);padding:5px;text-align:left;vertical-align:top}
 .unggah{position:relative}
+.tombolKamar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px;font-weight:400;padding:12px;border:1px solid var(--garis);border-radius:10px;background:#fff;text-align:left}
+.tombolKamar::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border:solid var(--abu);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tombolKamar[aria-expanded=true]{border-color:var(--hitam)}
+.tombolKamar[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+.tombolKamar:disabled{color:var(--abu);cursor:default}
+.daftarKamar{border:1px solid var(--garis);border-radius:10px;margin-top:6px;overflow:hidden}
+.daftarKamar button{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;font-weight:400;padding:10px 12px;border-radius:0;border-bottom:1px solid #eee;background:#fff;text-align:left}
+.daftarKamar button:last-child{border-bottom:0}
+.daftarKamar b{display:block;font-size:15px}
+.daftarKamar small{display:block;color:var(--abu);font-size:13px}
+.daftarKamar em{flex:none;font-style:normal;font-size:12px;padding:2px 9px;border-radius:99px;background:#e6f4e6;color:#1e6b2a}
+.daftarKamar button[aria-selected=true]{background:#fff6c2}
+.daftarKamar button:disabled{background:#f3f3f3;color:#a0a0a0;cursor:default}
+.daftarKamar button:disabled small{color:#a8a8a8}
+.daftarKamar button:disabled em{background:#e4e4e4;color:#777}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -65,7 +80,9 @@ summary{cursor:pointer;font-weight:700;padding:11px;border:1px solid var(--garis
 <section class="card">
   <h2>Kamar</h2>
   <label for="kamar">Nomor kamar</label>
-  <select id="kamar" required></select>
+  <select id="kamar" hidden></select>
+  <button type="button" class="tombolKamar" id="pilihKamar" aria-expanded="false"></button>
+  <div class="daftarKamar" id="daftarKamar" role="listbox" hidden></div>
   <p class="hint" id="kamarInfo"></p>
   <button type="button" id="muatKamar" hidden>Coba muat daftar kamar lagi</button>
   <label for="masuk">Tanggal masuk</label>
@@ -261,7 +278,9 @@ $('kamar').add(new Option('Pilih kamar…',''));
 for(var i=1;i<=K.jumlah;i++){
   if(K.lewati.indexOf(i)>-1)continue;
   var ac=K.ac.indexOf(i)>-1, n=K.prefix+' '+String(i).padStart(2,'0');
-  $('kamar').add(new Option(n+' · '+(ac?'AC':'Non-AC')+' · '+rp(ac?K.harga.ac:K.harga.non),n));
+  var opsi=new Option(n,n);
+  opsi.dataset.info=(ac?'AC':'Non-AC')+' · '+rp(ac?K.harga.ac:K.harga.non)+' / bulan';
+  $('kamar').add(opsi);
 }
 $('pernyataan').innerHTML=K.aturan
   ? 'Saya sudah membaca dan menyetujui <a href="'+K.aturan+'" target="_blank" rel="noopener">Peraturan Kost Mentari II</a>, dan data di atas benar.'
@@ -269,10 +288,31 @@ $('pernyataan').innerHTML=K.aturan
 
 if(K.aturan){$('peraturan').hidden=false;$('pdf').href=K.aturan}
 
-/* Seperti pilih kursi bioskop: kamar terisi tampil abu-abu dan tidak bisa dipilih. */
+/* Dropdown buatan sendiri: tampilan daftar bawaan HP tidak bisa diatur. */
+function bukaDaftar(buka){
+  $('daftarKamar').hidden=!buka; $('pilihKamar').setAttribute('aria-expanded',buka);
+}
+function gambarKamar(){
+  var el=$('kamar'), o=el.value&&el.options[el.selectedIndex];
+  $('pilihKamar').textContent=o?'Kamar '+o.value.slice(-2)+' · '+o.dataset.info:'Pilih kamar';
+  $('pilihKamar').disabled=el.disabled;
+  if(el.disabled)bukaDaftar(false);
+  $('daftarKamar').textContent='';
+  [].forEach.call(el.options,function(o){
+    if(!o.value)return;
+    var b=document.createElement('button');
+    b.type='button'; b.setAttribute('role','option'); b.setAttribute('aria-selected',o.value===el.value); b.disabled=o.disabled;
+    b.innerHTML='<span><b>Kamar '+o.value.slice(-2)+'</b><small>'+o.dataset.info+'</small></span><em>'+(o.disabled?'Terisi':'Kosong')+'</em>';
+    b.addEventListener('click',function(){el.value=o.value; bukaDaftar(false); gambarKamar(); hitung()});
+    $('daftarKamar').appendChild(b);
+  });
+}
+$('pilihKamar').addEventListener('click',function(){bukaDaftar($('daftarKamar').hidden)});
+
+/* Kamar terisi tampil abu-abu dan tidak bisa dipilih. */
 function muatKamar(){
   var el=$('kamar'), info=$('kamarInfo');
-  el.disabled=true; $('muatKamar').hidden=true; info.textContent='Memuat kamar yang tersedia…';
+  el.disabled=true; $('muatKamar').hidden=true; info.textContent='Memuat kamar yang tersedia…'; gambarKamar();
   return fetch(PENERIMA+'?kost='+kode.toUpperCase()+(UJI?'&uji=1':''))
   .then(function(r){return r.json()})
   .then(function(j){
@@ -281,13 +321,12 @@ function muatKamar(){
     [].forEach.call(el.options,function(o){
       if(!o.value)return;
       var kosong=j.kosong.indexOf(o.value)>-1;
-      if(!o.dataset.teks)o.dataset.teks=o.text;
-      o.disabled=!kosong; o.text=o.dataset.teks+(kosong?'':' — terisi');
+      o.disabled=!kosong;
       if(kosong)ada++; else if(o.selected)el.value='';
     });
     el.disabled=!ada;
-    info.textContent=ada?'Kamar berwarna abu-abu sudah terisi.':'Semua kamar sedang terisi. Hubungi pengelola.';
-    hitung();
+    info.textContent=ada?ada+' kamar tersedia.':'Semua kamar sedang terisi. Hubungi pengelola.';
+    gambarKamar(); hitung();
   })
   .catch(function(){info.textContent='Daftar kamar belum bisa dimuat. Cek internet.'; $('muatKamar').hidden=false});
 }
